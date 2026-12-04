@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLC — نطوّر اللوجستيات، لنقود المستقبل</title>
+<meta name="description" content="أولد لوقز للخدمات اللوجستية (OLC) — مطوّر لوجستي ذكي يدمج الذكاء الاصطناعي السيادي والتوائم الرقمية لإعادة تعريف سلاسل الإمداد في المملكة العربية السعودية والمنطقة.">
+<meta name="theme-color" content="#070b1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2447'/%3E%3Cpath d='M12 7h4v14h6v4H12z' fill='%23e8a024'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="intro" id="intro">
+  <div class="intro__stage">
+    <video id="introVid" muted playsinline preload="auto" poster="media/intro-poster.jpg" aria-hidden="true">
+      <source src="media/intro.mp4" type="video/mp4">
+      <source src="media/intro.webm" type="video/webm">
+    </video>
+    <canvas id="introSeq" width="800" height="450" hidden aria-hidden="true"></canvas>
+  </div>
+  <p class="intro__cap"><span data-en="From the road… to the brand">من الطريق… إلى العلامة</span></p>
+  <div class="intro__bar" aria-hidden="true"><i id="introBar"></i></div>
+  <button class="intro__skip" id="introSkip" type="button" data-en="Skip">تخطّي</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#hero" aria-label="OLC">
+    <span class="logo__mark">O<b>L</b>C</span>
+    <span class="logo__sub"><b>L</b>ogistics <b>D</b>eveloper</span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="التنقل الرئيسي">
+    <a href="#about" data-en="About">عن الشركة</a>
+    <a href="#vision" data-en="Vision">الرؤية</a>
+    <a href="#tech" data-en="Platform">المنظومة التقنية</a>
+    <a href="#services" data-en="Solutions">الحلول</a>
+    <a href="#roi" data-en="ROI">العائد</a>
+    <a href="#contact" class="nav__cta-m" data-en="Contact us">تواصل معنا</a>
+  </nav>
+  <div class="nav__side">
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
+    <a class="btn btn--sm" href="#contact" data-en="Book a workshop">احجز ورشة عمل</a>
+    <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<aside class="rail" id="rail" aria-hidden="true">
+  <div class="rail__track"><i id="railFill"></i></div>
+  <span class="rail__num" id="railNum">00</span>
+</aside>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" data-pose="hero" data-rail="00">
+    <div class="hero__inner">
+      <p class="eyebrow hero__eyebrow"><i></i><span data-en="Old Logs Logistics · Riyadh, Saudi Arabia">أولد لوقز للخدمات اللوجستية · الرياض</span></p>
+      <h1 class="hero__mark" aria-label="OLC"><span class="ch">O</span><span class="ch amber">L</span><span class="ch">C</span></h1>
+      <p class="hero__sub"><b>L</b>ogistics <b>D</b>eveloper</p>
+      <p class="hero__tag split" data-en="We develop logistics, to lead the future">نطوّر اللوجستيات، لنقود المستقبل</p>
+      <div class="hero__cta">
+        <a class="btn" href="#tech" data-en="Explore the platform">استكشف المنظومة</a>
+        <a class="btn btn--ghost" href="#contact" data-en="Talk to us">تحدّث إلينا</a>
+      </div>
+    </div>
+    <div class="hero__meta">
+      <div><b>2030</b><span data-en="Our vision horizon">أفق رؤيتنا</span></div>
+      <div><b>3D</b><span data-en="Interactive digital twins">توائم رقمية تفاعلية</span></div>
+      <div><b>AI</b><span data-en="Sovereign intelligence">ذكاء اصطناعي سيادي</span></div>
+    </div>
+    <div class="scrollcue"><span data-en="Scroll">مرّر للأسفل</span><i></i></div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section class="sec" id="about" data-pose="about" data-rail="01">
+    <div class="sec__col">
+      <header class="sec__head">
+        <span class="sec__no">01</span>
+        <h2 class="split" data-en="About the company">عن الشركة</h2>
+      </header>
+      <p class="lead split" data-en="We don't offer traditional transport services — we operate as a “smart logistics developer”.">نحن لا نقدّم خدمات النقل التقليدية؛ بل نعمل كـ «مطوّر لوجستي ذكي».</p>
+      <div class="glass reveal">
+        <p data-en="OLC – Old Logs Logistics was founded with a pioneering vision: to redefine logistics and supply-chain services in the Kingdom of Saudi Arabia and the region.">تأسست شركة (OLC – Old Logs Logistics) برؤية ريادية تهدف إلى إعادة تعريف مفهوم الخدمات اللوجستية وسلاسل الإمداد في المملكة العربية السعودية والمنطقة.</p>
+        <p data-en="We merge the latest advanced web technologies, sovereign AI and interactive digital twins to deliver an operating environment that is secure, transparent and highly efficient.">ندمج أحدث تقنيات الويب المطوّر، والذكاء الاصطناعي السيادي، والتوائم الرقمية التفاعلية لتوفير بيئة تشغيلية آمنة، شفافة، وفائقة الكفاءة.</p>
+      </div>
+
+      <div class="founder glass reveal">
+        <div class="founder__id">
+          <span class="founder__badge" data-en="Founder & CEO">المؤسس والرئيس التنفيذي</span>
+          <h3 data-en="Saleh Hussain Al-Masoud">أ. صالح حسين المسعود</h3>
+          <p data-en="A Saudi innovator with international and local innovation awards, plus years of deep operational and sales experience across major logistics sectors.">مبتكر سعودي حائز على جوائز ابتكار عالمية ومحلية، مع خبرة تشغيلية ومبيعاتية عميقة امتدت لسنوات في قطاعات الخدمات اللوجستية الكبرى.</p>
+        </div>
+        <ul class="awards">
+          <li><b data-en="3rd">الثالث</b><span data-en="Worldwide — Taiwan International Invention Show">عالمياً في معرض تايوان الدولي للابتكارات</span></li>
+          <li><b data-en="1st">الأول</b><span data-en="Across the Kingdom">على مستوى المملكة</span></li>
+          <li><b data-en="Bronze">برونزية</b><span data-en="Medal — Saudi Inventors Meeting">ميدالية لقاء المخترعين السعوديين</span></li>
+        </ul>
+      </div>
+
+      <ul class="chips reveal">
+        <li><b>Trukker</b><span data-en="Management">الإدارة</span></li>
+        <li><b data-en="Abdul Latif Jameel">عبد اللطيف جميل</b><span data-en="Finance & credit sales">مبيعات التمويل والائتمان</span></li>
+        <li><b>KAUST</b><span data-en="Marine safety management">إدارة السلامة البحرية</span></li>
+      </ul>
+      <p class="note reveal" data-en="This rare mix gives the company leadership that deeply understands market challenges and builds solutions ready for immediate deployment.">يمنح هذا التنوّع النادر للشركة قيادة تفهم بعمق تحديات السوق وتصنع حلولاً قابلة للتطبيق الفوري.</p>
+    </div>
+  </section>
+
+  <!-- 02 VISION -->
+  <section class="sec" id="vision" data-pose="vision" data-rail="02">
+    <div class="sec__col">
+      <header class="sec__head">
+        <span class="sec__no">02</span>
+        <h2 class="split" data-en="Our vision">رؤية الشركة</h2>
+      </header>
+      <div class="vcards">
+        <article class="vcard glass reveal">
+          <span class="vcard__no">01</span>
+          <h3 data-en="Vision">الرؤية</h3>
+          <p data-en="To be the first technical and logistics partner and the most trusted operational arm for all industrial and service complexes, public and private, in the Middle East by 2030.">أن نكون الشريك التقني واللوجستي الأول والذراع التشغيلي الأكثر موثوقية لكافة المجمعات الصناعية والخدمية، العامة والخاصة، في منطقة الشرق الأوسط بحلول عام 2030.</p>
+        </article>
+        <article class="vcard glass reveal">
+          <span class="vcard__no">02</span>
+          <h3 data-en="Mission">الرسالة</h3>
+          <p data-en="Empowering companies and government entities to manage their fleets and supply chains with the highest levels of automation and operational and financial transparency — with empowering and training people at the heart of our technology roadmap.">تمكين الشركات والمؤسسات الحكومية من إدارة أساطيلها وسلاسل إمدادها بأعلى مستويات الأتمتة والشفافية التشغيلية والمالية، مع وضع تمكين الكوادر البشرية وتدريبها في قلب خطتنا التقنية.</p>
+        </article>
+        <article class="vcard glass reveal">
+          <span class="vcard__no">03</span>
+          <h3 data-en="Values">القيم</h3>
+          <ul class="values">
+            <li><b data-en="Continuous innovation">الابتكار المستمر</b><span data-en="Adopting unconventional solutions as a daily way of working.">تبنّي الحلول غير التقليدية كمنهج عمل يومي.</span></li>
+            <li><b data-en="Sovereignty & digital security">السيادة والأمان الرقمي</b><span data-en="Protecting partner and client data with the highest cybersecurity protocols.">حماية بيانات شركائنا وعملائنا بأعلى بروتوكولات الأمن السيبراني.</span></li>
+            <li><b data-en="Human inclusion">الشمول البشري</b><span data-en="Empowering operational workers financially and professionally.">تمكين ودعم العمالة التشغيلية مالياً ومهنياً.</span></li>
+            <li><b data-en="Sustainable efficiency">الكفاءة المستدامة</b><span data-en="Cutting wasted time and cost through smart automation.">تقليل الهدر الزمني والمادي عبر الأتمتة الذكية.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TECH (pinned) -->
+  <section class="tech" id="tech" data-rail="03">
+    <div class="tech__steps" aria-hidden="true">
+      <div data-pose="tech1"></div><div data-pose="tech2"></div><div data-pose="tech3"></div><div data-pose="tech4"></div>
+    </div>
+    <div class="tech__sticky">
+      <div class="tech__panel">
+        <header class="sec__head">
+          <span class="sec__no">03</span>
+          <h2 data-en="The technology platform">المنظومة التقنية</h2>
+        </header>
+        <p class="tech__intro" data-en="The OLC digital platform is built on next-generation design and engineering standards for a stunning user experience and ultra-fast operational performance.">تعتمد منصة (OLC) الرقمية على معايير تصميمية وتقنية من الجيل القادم لضمان تجربة مستخدم مبهرة وأداء تشغيلي فائق السرعة.</p>
+        <ol class="feats" id="feats">
+          <li class="feat is-active">
+            <button type="button" class="feat__head"><span class="feat__no">1</span><span data-en="Modern glass operations UI">واجهة التشغيل الزجاجية الحديثة</span></button>
+            <div class="feat__body"><p data-en="Dark-mode-first interfaces that reduce eye strain for field teams and supervisors, with modern translucent glass effects that let executives review live KPIs with clarity and rich visual depth.">تصميم واجهات المنصة بالكامل لتدعم الوضع الداكن بشكل أساسي لتقليل إجهاد العين لفرق العمل والمشرفين، واستخدام مؤثرات بصرية زجاجية شبه شفافة وعصرية تتيح للمدراء التنفيذيين استعراض مؤشرات الأداء الحيوية بوضوح وعمق بصري فخم.</p></div>
+          </li>
+          <li class="feat">
+            <button type="button" class="feat__head"><span class="feat__no">2</span><span data-en="3D digital twins">التوائم الرقمية ثلاثية الأبعاد</span></button>
+            <div class="feat__body"><p data-en="A live interactive embodiment of warehouses, work sites and fleets. Operations managers inspect stock movement and truck flow in an interactive 3D environment — enabling the right real-time decision and preventing bottlenecks.">تقدّم المنصة تجسيداً تفاعلياً حياً للمستودعات ومواقع العمل وأساطيل النقل. يتيح هذا النظام لمدراء العمليات معاينة حركة المخزون وتدفق الشاحنات في بيئة ثلاثية الأبعاد تفاعلية تضمن اتخاذ القرار اللحظي الصحيح ومنع الاختناقات التشغيلية.</p></div>
+          </li>
+          <li class="feat">
+            <button type="button" class="feat__head"><span class="feat__no">3</span><span data-en="Autonomous AI agent">وكيل الذكاء الاصطناعي الذاتي</span></button>
+            <div class="feat__body"><p data-en="A sovereign, independent AI engine running on private servers for data confidentiality. It automates fleet task dispatch, forecasts market demand, computes the shortest and safest routes and analyses driver performance automatically.">محرّك ذكاء اصطناعي سيادي ومستقل يعمل على خوادم خاصة لضمان سرية البيانات. يتولى أتمتة توزيع المهام على الأسطول، التنبؤ بطلب السوق، حساب أقصر وآمن الطرق اللوجستية، وتحليل أداء السائقين تلقائياً.</p></div>
+          </li>
+          <li class="feat">
+            <button type="button" class="feat__head"><span class="feat__no">4</span><span data-en="Smart instant-payment gateway">بوابة الدفع الفوري الذكية</span></button>
+            <div class="feat__body"><p data-en="A fully integrated financial settlement system for suppliers and clients. It activates smart transport contracts and confirms payments instantly with absolute security — cutting bureaucracy and long paperwork cycles.">نظام تسوية مالية متطوّر مدمج بالكامل لخدمة الموردين والعملاء. تتيح البوابة تفعيل عقود النقل الذكية وتأكيد الدفعات فورياً وبأمان مطلق للحد من البيروقراطية والدورات المستندية الطويلة.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="hud" aria-hidden="true">
+        <div class="hud__tag"><i></i><span data-en="LIVE · Digital twin">مباشر · التوأم الرقمي</span></div>
+        <div class="hud__stat"><span data-en="Trucks in motion">شاحنات متحركة</span><b id="hudA">08</b></div>
+        <div class="hud__stat"><span data-en="Yard occupancy">إشغال الساحة</span><b id="hudB">76%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SERVICES -->
+  <section class="sec" id="services" data-pose="services" data-rail="04">
+    <div class="sec__col sec__col--wide">
+      <header class="sec__head">
+        <span class="sec__no">04</span>
+        <h2 class="split" data-en="Service scope">النطاق الخدمي</h2>
+      </header>
+      <p class="lead split" data-en="OLC solutions are designed to be flexible and fully customisable to fit the demands of large complexes.">صُمّمت حلول (OLC) لتكون مرنة وقابلة للتخصيص الكامل لتناسب متطلبات المجمعات الضخمة.</p>
+      <div class="svc">
+        <article class="svc__col glass reveal">
+          <span class="svc__k" data-en="First">أولاً</span>
+          <h3 data-en="Private sector & industrial complexes">حلول القطاع الخاص والمجمعات الصناعية</h3>
+          <ul>
+            <li><b data-en="Connected supply-chain automation">أتمتة سلاسل الإمداد المترابطة</b><span data-en="Linking factories with warehouses and self-distribution points through connected sensors that predict shortages and request supply on their own.">ربط المصانع بالمستودعات ونقاط التوزيع الذاتي عبر مستشعرات متصلة تتوقع النقص وتطلب الإمداد ذاتياً.</span></li>
+            <li><b data-en="Smart asset & inventory management">إدارة الأصول والمخزون الذكي</b><span data-en="Tracking assets with extreme precision through QR codes and instant 3D matching.">تتبّع الأصول بدقة متناهية عبر رمز الاستجابة السريعة (QR) والمطابقة ثلاثية الأبعاد الفورية.</span></li>
+            <li><b data-en="Executive sales & profit dashboards">لوحات تحكم تنفيذية للمبيعات والأرباح</b><span data-en="Logistics interfaces designed to monitor trip costs, profit margins and performance for every branch or warehouse.">واجهات لوجستية مصمّمة لمراقبة تكاليف الرحلات، وهوامش الربح، ومعدلات الأداء لكل فرع أو مستودع.</span></li>
+          </ul>
+        </article>
+        <article class="svc__col glass reveal">
+          <span class="svc__k" data-en="Second">ثانياً</span>
+          <h3 data-en="Government sector & public complexes">حلول القطاع الحكومي والمجمعات العامة</h3>
+          <ul>
+            <li><b data-en="Secure logistics data interoperability">الربط البيني الآمن للبيانات اللوجستية</b><span data-en="A unified digital platform for sharing shipment information and fleet status between allied government bodies and ministries — smoothly and with absolute cybersecurity.">منصة رقمية موحّدة تتيح مشاركة معلومات الشحن وحالات الأساطيل بين الهيئات الحكومية والوزارات الحليفة بسلاسة وأمان سيبراني مطلق.</span></li>
+            <li><b data-en="Transport fleets & field services">إدارة أساطيل النقل والخدمات الميدانية</b><span data-en="AI-directed machinery and field equipment for national projects — raising asset utilisation while cutting carbon emissions and wasted resources.">توجيه الآليات والمعدات الميدانية للمشاريع الوطنية بذكاء اصطناعي لرفع كفاءة تشغيل الأصول وتقليل انبعاثات الكربون وهدر الموارد.</span></li>
+            <li><b data-en="Anti-concealment & financial transparency">مكافحة التستر والشفافية المالية</b><span data-en="Through the unified payment system and digital contract notarisation using tamper-proof ledger technology.">من خلال نظام الدفع الموحّد وتوثيق العقود رقمياً عبر تقنيات سلاسل الأوراق غير القابلة للتلاعب.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 WORKFORCE -->
+  <section class="sec" id="workforce" data-pose="workforce" data-rail="05">
+    <div class="sec__col">
+      <header class="sec__head">
+        <span class="sec__no">05</span>
+        <h2 class="split" data-en="Workforce support & empowerment">منظومة دعم وتمكين العمالة الشاملة</h2>
+      </header>
+      <p class="lead split" data-en="At OLC we believe efficient logistics begins with empowering the people in the field.">نؤمن في (OLC) بأن كفاءة العمليات اللوجستية تبدأ من تمكين العمالة في الميدان.</p>
+      <div class="stack">
+        <article class="stack__card glass reveal">
+          <i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.500"/></svg></i>
+          <div><h3 data-en="Interactive training & qualification">التمكين والتأهيل اللوجستي التفاعلي</h3>
+          <p data-en="An interactive digital training platform built on levels and achievement badges, taking workers through road safety, equipment maintenance and customer service courses.">منصة تدريب رقمية تفاعلية تعتمد على نظام مستويات وشارات إنجاز، يتدرّج العامل من خلالها في دورات سلامة الطرق، صيانة المعدات، وخدمة العملاء، مما يرفع مستوى الوعي والسلامة المهنية.</p></div>
+        </article>
+        <article class="stack__card glass reveal">
+          <i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M16 15h2"/></svg></i>
+          <div><h3 data-en="Financial inclusion & instant pay">الشمول المالي والدفع الفوري</h3>
+          <p data-en="Incentives and salaries are paid to drivers' digital wallets the moment deliveries are completed and confirmed in the app — boosting satisfaction and loyalty.">صرف الحوافز والرواتب فوراً للسائقين عبر محافظهم الرقمية بمجرد إتمام عمليات التسليم وتأكيدها رقمياً عبر التطبيق، مما يعزّز الرضا والولاء الوظيفي.</p></div>
+        </article>
+        <article class="stack__card glass reveal">
+          <i class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg></i>
+          <div><h3 data-en="Ultra-light field apps">تطبيقات ميدانية فائقة الخفة</h3>
+          <p data-en="Smart, lightweight apps designed to run efficiently on every kind of smartphone with minimal data use, so field workers stay connected and tasks stay updated without technical barriers.">واجهات تطبيق ذكية وخفيفة مصمّمة لتعمل بكفاءة على كافة أنواع الهواتف الذكية وبأقل استهلاك لبيانات الهاتف، لتسهيل تواصل العمالة الميدانية وتحديث مهامها دون عوائق تقنية.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 INNOVATION -->
+  <section class="sec" id="innovation" data-pose="innovation" data-rail="06">
+    <div class="sec__col">
+      <header class="sec__head">
+        <span class="sec__no">06</span>
+        <h2 class="split" data-en="Our innovation signature">بصمة الابتكار الخاصة</h2>
+      </header>
+      <p class="lead split" data-en="Built on our founder's unique record of patents and international awards, OLC includes a dedicated arm for research and innovative development.">مستندين إلى الخلفية الابتكارية الفريدة لمؤسس الشركة وحصوله على براءات اختراع وجوائز عالمية، تضم (OLC) ذراعاً للأبحاث والتطوير الابتكاري.</p>
+      <div class="glass reveal patent">
+        <h3 data-en="Developing logistics patents">تطوير براءات الاختراع اللوجستية</h3>
+        <p data-en="We design and manufacture smart protection tools, innovative tracking sensors and safety systems that meet the demands of modern land and sea transport.">نسعى لتصميم وتصنيع أدوات حماية ذكية، مستشعرات تتبّع مبتكرة، وأنظمة أمان متوافقة مع متطلبات النقل البري والبحري الحديث.</p>
+        <p data-en="These innovations are registered internationally or locally as intellectual assets of OLC – Old Logs Logistics, giving the company a technological edge and multiplying its market and investment value.">يتم تسجيل هذه الابتكارات دولياً أو محلياً كأصول فكرية تابعة لشركة (OLC – Old Logs Logistics)، مما يعطي الشركة تفوقاً تكنولوجياً ويضاعف قيمتها السوقية الاستثمارية.</p>
+        <ul class="tags">
+          <li data-en="Smart protection tools">أدوات حماية ذكية</li>
+          <li data-en="Tracking sensors">مستشعرات تتبّع</li>
+          <li data-en="Land & sea safety systems">أنظمة أمان برية وبحرية</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ROI -->
+  <section class="sec" id="roi" data-pose="roi" data-rail="07">
+    <div class="sec__col">
+      <header class="sec__head">
+        <span class="sec__no">07</span>
+        <h2 class="split" data-en="The ROI & operations equation">معادلة العائد على الاستثمار والتشغيل</h2>
+      </header>
+      <p class="lead split" data-en="Based on operational data, activating automation, digital twins and AI contributes to:">من واقع البيانات التشغيلية، يسهم تفعيل أنظمة الأتمتة والتوائم الرقمية والذكاء الاصطناعي في:</p>
+      <div class="bars glass reveal" id="bars">
+        <div class="bar" data-w="52" data-from="18" data-to="25" style="--c:#e2562b">
+          <div class="bar__top"><span data-en="Lower fleet maintenance costs and operational waste">خفض تكاليف صيانة الأسطول والهدر التشغيلي</span><b dir="ltr"><em class="n1">18</em>–<em class="n2">25</em>%</b></div>
+          <div class="bar__track"><i></i></div>
+        </div>
+        <div class="bar" data-w="68" data-to="30" style="--c:#f0b32c">
+          <div class="bar__top"><span data-en="Faster shipment delivery and order life-cycle">تسريع وتيرة تسليم الشحنات ودورة حياة الطلب</span><b dir="ltr"><em class="n2">30</em>%</b></div>
+          <div class="bar__track"><i></i></div>
+        </div>
+        <div class="bar" data-w="86" data-to="40" style="--c:#41b3ab">
+          <div class="bar__top"><span data-en="Higher satisfaction and commitment among workers and drivers">رفع نسبة الرضا والالتزام لدى العمالة والسائقين</span><b dir="ltr"><em class="n2">40</em>%</b></div>
+          <div class="bar__track"><i></i></div>
+        </div>
+      </div>
+      <ul class="modes reveal">
+        <li><svg viewBox="0 0 48 24"><path d="M3 15h42l-4 6H8l-5-6Z"/><path d="M12 15V9h8v6M22 15V6h8v9M32 15v-5h6v5"/></svg><span data-en="Sea">بحري</span></li>
+        <li><svg viewBox="0 0 48 24"><path d="M3 7h26v11H3zM29 11h8l6 4v3H29z"/><circle cx="11" cy="19.500" r="2.500"/><circle cx="35" cy="19.500" r="2.500"/></svg><span data-en="Road">بري</span></li>
+        <li><svg viewBox="0 0 48 24"><path d="M3 14 40 9c4 0 5 3 2 4L8 18l-5-4ZM18 12 12 4h4l10 7M20 16l-4 6h4l8-7"/></svg><span data-en="Air">جوي</span></li>
+        <li><svg viewBox="0 0 48 24"><path d="M3 6h24v11H3zM27 9h10c4 0 8 4 8 8H27z"/><path d="M2 21h44"/><circle cx="9" cy="19" r="2"/><circle cx="21" cy="19" r="2"/><circle cx="34" cy="19" r="2"/></svg><span data-en="Rail">سككي</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 CONTACT -->
+  <section class="contact" id="contact" data-pose="contact" data-rail="08">
+    <div class="contact__inner">
+      <header class="sec__head sec__head--c">
+        <span class="sec__no">08</span>
+        <h2 class="split" data-en="Contact & partnerships">قنوات التواصل وبناء الشراكات</h2>
+      </header>
+      <p class="contact__big split" data-en="We are ready to hold joint technical workshops and showcase platform interfaces and digital twins customised for your complexes — live.">نحن مستعدون لعقد ورش عمل تقنية مشتركة، واستعراض واجهات المنصة والتوائم الرقمية المخصّصة لمجمعاتكم بشكل حي ومباشر.</p>
+      <div class="contact__grid">
+        <a class="ccard glass reveal" href="tel:+966561239060">
+          <span data-en="Direct mobile">الهاتف الجوال المباشر</span>
+          <b dir="ltr">+966 56 123 9060</b>
+        </a>
+        <a class="ccard glass reveal" href="mailto:oldlogslogistics@gmail.com">
+          <span data-en="Official email">البريد الإلكتروني الرسمي</span>
+          <b dir="ltr">oldlogslogistics@gmail.com</b>
+        </a>
+        <div class="ccard glass reveal">
+          <span data-en="Founder & CEO">الرئيس التنفيذي والمؤسس</span>
+          <b data-en="Saleh Hussain Al-Masoud">أ. صالح حسين المسعود</b>
+        </div>
+        <div class="ccard glass reveal">
+          <span data-en="Operations headquarters">الموقع الرئيسي للعمليات</span>
+          <b data-en="Riyadh, Saudi Arabia">الرياض، المملكة العربية السعودية</b>
+        </div>
+      </div>
+      <a class="btn btn--lg reveal" href="mailto:oldlogslogistics@gmail.com?subject=OLC%20Workshop" data-en="Request a technical workshop">اطلب ورشة عمل تقنية</a>
+    </div>
+    <footer class="foot">
+      <span class="logo__mark">O<b>L</b>C</span>
+      <p data-en="Old Logs Logistics (OLC) — We develop logistics, to lead the future">شركة أولد لوقز (OLC) للخدمات اللوجستية — نطوّر اللوجستيات، لنقود المستقبل</p>
+      <small dir="ltr">© <span id="yr">2026</span> OLC</small>
+    </footer>
+  </section>
+
+</main>
+
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
